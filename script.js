@@ -1,8 +1,12 @@
+
+
+function playGame ()
+{    
 let humanScore =0;
 let computerScore= 0; 
 function getComputerChoice()
 {
-    let computerChoice = Math.round(Math.random()*2);
+    let computerChoice = Math.floor(Math.random()*3);
     switch (computerChoice) {
         case 0:
             return "Rock";
@@ -35,13 +39,13 @@ function getHumanChoice()
 
 function playRound(computerChoice , humanChoice)
 {
-    if (computerChoice=="Rock" && humanChoice=="Scissors"   || computerChoice=="Paper" && humanChoice=="Rock" || computerChoice=="Scissors" && humanChoice=="Paper")
+    if (computerChoice==="Rock" && humanChoice==="Scissors"   || computerChoice==="Paper" && humanChoice==="Rock" || computerChoice==="Scissors" && humanChoice==="Paper")
     {
         console.log(`Computer win! . ${computerChoice} beats ${humanChoice}`);
         computerScore++;
         
     }
-    else if(computerChoice=="Rock" && humanChoice=="Rock" || computerChoice=="Scissors" && humanChoice=="Scissors" || computerChoice=="Paper" && humanChoice=="Paper"  )
+    else if(computerChoice==="Rock" && humanChoice==="Rock" || computerChoice==="Scissors" && humanChoice==="Scissors" || computerChoice==="Paper" && humanChoice==="Paper"  )
     {
         console.log(`Draw!! Your Choice : ${humanChoice} , Computer Choice: ${computerChoice}`)
     }
@@ -53,3 +57,32 @@ function playRound(computerChoice , humanChoice)
     }
   
 }
+
+
+
+
+    
+    let round=5;
+    for (let i = 0; i < round; i++) {
+        playRound(getComputerChoice(),getHumanChoice())
+        console.log(computerScore+","+humanScore)
+        
+    }
+
+    if(computerScore>humanScore)
+    {
+        console.log(` Final Score: ${computerScore}, ${humanScore}  . Computer Win!🤣🤣🤣`)
+    }
+    else if(humanScore>computerScore)
+    {
+        console.log(` Final Score: ${computerScore}, ${humanScore}  . You Win!🥳🎉🎂`)
+    }
+    else{
+        console.log(` Final Score: ${computerScore}, ${humanScore}  . Draw!!.🫩🫩🫩`)
+    }
+    
+
+}
+
+
+playGame ()
