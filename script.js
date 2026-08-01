@@ -1,5 +1,5 @@
-
-
+let humanScore =0;
+let computerScore= 0; 
 function getComputerChoice()
 {
     let computerChoice = Math.round(Math.random()*2);
@@ -7,7 +7,7 @@ function getComputerChoice()
         case 0:
             return "Rock";
         case 1:
-            return "paper";
+            return "Paper";
         case 2:
             return  "Scissors";
     }
@@ -15,20 +15,41 @@ function getComputerChoice()
     
 }
 
-function humanScore()
+function getHumanChoice()
 {
-    let humanChoice = prompt("enter one value Between Rock - Paper - Scissors").toLowerCase();
-    switch (humanChoice) {
+    let humanChoice = (prompt("Enter one value: Rock, Paper, or Scissors")).toLowerCase();
+    switch (humanChoice) {                                                     
         case "rock":
             return "Rock";
         case "paper":
-            return "paper";
+            return "Paper";
         case "scissors":
             return  "Scissors";
         default:
-            console.log("you did not pic any choice")
-             return humanScore()
+            console.log("You didn't enter a valid choice or you made a spelling mistake.")
+             return getHumanChoice()
     }
 
     
+}
+
+function playRound(computerChoice , humanChoice)
+{
+    if (computerChoice=="Rock" && humanChoice=="Scissors"   || computerChoice=="Paper" && humanChoice=="Rock" || computerChoice=="Scissors" && humanChoice=="Paper")
+    {
+        console.log(`Computer win! . ${computerChoice} beats ${humanChoice}`);
+        computerScore++;
+        
+    }
+    else if(computerChoice=="Rock" && humanChoice=="Rock" || computerChoice=="Scissors" && humanChoice=="Scissors" || computerChoice=="Paper" && humanChoice=="Paper"  )
+    {
+        console.log(`Draw!! Your Choice : ${humanChoice} , Computer Choice: ${computerChoice}`)
+    }
+    else 
+        {
+        console.log(`You win! . ${humanChoice} beats ${computerChoice}  `);
+        humanScore++;
+        
+    }
+  
 }
